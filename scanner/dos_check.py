@@ -15,7 +15,7 @@ import socket
 import statistics
 import time
 
-from findings import Finding
+from scanner.findings import Finding
 
 TIMEOUT = 3.0
 
@@ -35,7 +35,7 @@ def _time_http_get(host, port, path="/"):
 
 
 def _time_mqtt_connect(host, port):
-    from auth_check import _mqtt_connect
+    from scanner.auth_check import _mqtt_connect
     start = time.monotonic()
     try:
         _mqtt_connect(host, port)

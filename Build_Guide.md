@@ -123,8 +123,11 @@ To persist full-scan scores for the dashboard, create a host-to-node map, for ex
 
 Then run the scanner with `--write-db` and the MySQL settings used by the rest of the project:
 
-```sh
-python auth_check.py --scan 192.168.1.101 --allowlist allowlist.json \
+From the repository root in PowerShell, set `PYTHONPATH` before running the file-path commands:
+
+```powershell
+$env:PYTHONPATH = (Get-Location).Path
+python scanner\auth_check.py --scan 192.168.1.101 --allowlist allowlist.json `
   --node-map node-map.json --write-db
 ```
 
@@ -142,12 +145,13 @@ Flask + Chart.js, reading from MySQL (not talking to the sensors directly). Show
 
 Login accounts are stored in the MySQL `users` table; passwords are saved as hashes. Set `MYSQL_PASSWORD` for the database account, then create an administrator interactively:
 
-```sh
-python create_user.py your_username --role admin
-python app.py
+```powershell
+$env:PYTHONPATH = (Get-Location).Path
+python dashboard\create_user.py your_username --role admin
+python dashboard\app.py
 ```
 
-The login page starts blank. There are no built-in or demo accounts; create each account with `create_user.py`.
+The login page starts blank. There are no built-in or demo accounts; create each account with `dashboard\create_user.py`.
 
 ---
 

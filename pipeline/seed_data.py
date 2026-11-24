@@ -20,10 +20,10 @@ Settings: flags or the same env vars as mqtt_subscriber.py
 
 Examples:
     export MYSQL_PASSWORD=sensorpw
-    python seed_data.py --init-schema                 # create tables, then seed 24 h
-    python seed_data.py --hours 6 --interval 30       # denser, shorter
-    python seed_data.py --truncate --yes --seed 7     # wipe both tables first, reproducible
-    python seed_data.py --dry-run                     # no database: just print what would be inserted
+    python pipeline\\seed_data.py --init-schema                 # create tables, then seed 24 h
+    python pipeline\\seed_data.py --hours 6 --interval 30       # denser, shorter
+    python pipeline\\seed_data.py --truncate --yes --seed 7     # wipe both tables first, reproducible
+    python pipeline\\seed_data.py --dry-run                     # no database: just print what would be inserted
 """
 import argparse
 import json
@@ -35,7 +35,7 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from screening import PlausibilityChecker, RateLimiter
+from pipeline.screening import PlausibilityChecker, RateLimiter
 
 # Same SQL as mqtt_subscriber.py (column order = the row tuple from parse_message()).
 INSERT_SQL = (
@@ -233,7 +233,7 @@ def connect(args):
 
 def schema_statements():
     """schema.sql split into statements (same comment-stripping as mqtt_subscriber.init_schema)."""
-    sql = Path(__file__).with_name("schema.sql").read_text()
+    sql = (Path(__file__).resolve().parent.parent / "schema.sql").read_text()
     body = "\n".join(l for l in sql.splitlines() if not l.lstrip().startswith("--"))
     return [s.strip() for s in body.split(";") if s.strip()]
 

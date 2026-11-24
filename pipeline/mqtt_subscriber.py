@@ -12,7 +12,7 @@ so they never show up in `ps`:
 
 Example:
     export MYSQL_PASSWORD=sensorpw
-    python mqtt_subscriber.py --host localhost --cafile certs/ca.crt \\
+    python pipeline\\mqtt_subscriber.py --host localhost --cafile infra\\certs\\ca.crt \\
         --mysql-user sensor --init-schema
 
 Design: the paho network thread only parses and enqueues; a separate writer thread
@@ -42,7 +42,7 @@ from pathlib import Path
 import paho.mqtt.client as mqtt
 import pymysql
 
-from screening import PlausibilityChecker, RateLimiter
+from pipeline.screening import PlausibilityChecker, RateLimiter
 
 log = logging.getLogger("collector")
 
@@ -171,7 +171,7 @@ def connect_db(cfg):
 
 
 def init_schema(cfg):
-    sql = Path(__file__).with_name("schema.sql").read_text()
+    sql = (Path(__file__).resolve().parent.parent / "schema.sql").read_text()
     body = "\n".join(l for l in sql.splitlines() if not l.lstrip().startswith("--"))
     statements = [s.strip() for s in body.split(";") if s.strip()]
     conn = connect_db(cfg)

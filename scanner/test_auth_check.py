@@ -11,8 +11,8 @@ import unittest
 from contextlib import redirect_stdout
 from unittest.mock import patch
 
-import auth_check
-import fake_targets
+import scanner.auth_check as auth_check
+import scanner.fake_targets as fake_targets
 
 auth_check.DELAY_BETWEEN_ATTEMPTS = 0  # no need to be polite to our own fake servers
 auth_check.SCAN_DELAY = 0
@@ -181,7 +181,7 @@ class ScanTests(unittest.TestCase):
                                             if f.issue == "Anonymous access allowed"})
 
     def test_findings_use_shared_finding_class(self):
-        import findings
+        import scanner.findings as findings
         found = auth_check.scan_and_check(["127.0.0.1"], {}, self.ports)
         self.assertTrue(found and all(isinstance(f, findings.Finding) for f in found))
         self.assertIs(auth_check.Finding, findings.Finding)
@@ -201,7 +201,7 @@ class ScanTests(unittest.TestCase):
             with patch("sys.argv", [
                 "auth_check.py", "--scan", host, "--node-map", node_map_path, "--write-db"
             ]), patch.object(auth_check, "scan_hosts", return_value=(findings, [host])), \
-                    patch("risk_writer.write_scores") as write_scores:
+                    patch("scanner.risk_writer.write_scores") as write_scores:
                 auth_check.main()
         written_scores = write_scores.call_args.args[1]
         self.assertEqual(set(written_scores), {"node1"})

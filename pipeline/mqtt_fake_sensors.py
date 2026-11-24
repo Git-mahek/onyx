@@ -15,14 +15,14 @@ Payload schema (JSON) -- EDIT HERE if your real schema differs:
 
 Usage:
     pip install paho-mqtt
-    python mqtt_fake_sensors.py --host localhost
-    python mqtt_fake_sensors.py --interval 0.5 --speed 60      # accelerated sim time
-    python mqtt_fake_sensors.py --count 20 --seed 1            # deterministic, finite
+    python pipeline\\mqtt_fake_sensors.py --host localhost
+    python pipeline\\mqtt_fake_sensors.py --interval 0.5 --speed 60      # accelerated sim time
+    python pipeline\\mqtt_fake_sensors.py --count 20 --seed 1            # deterministic, finite
 
 Bad-data scenarios (live demo of the subscriber's screening):
-    python mqtt_fake_sensors.py --scenario humidity_spike              # fires on round 3
-    python mqtt_fake_sensors.py --scenario temp_jump --scenario-at 5   # fires on round 5
-    python mqtt_fake_sensors.py --interactive                          # type a name + Enter to fire it live
+    python pipeline\\mqtt_fake_sensors.py --scenario humidity_spike              # fires on round 3
+    python pipeline\\mqtt_fake_sensors.py --scenario temp_jump --scenario-at 5   # fires on round 5
+    python pipeline\\mqtt_fake_sensors.py --interactive                          # type a name + Enter to fire it live
     Scenarios: humidity_spike, temp_impossible (rejected) | temp_jump, water_jump (flagged) | flood (rate_limited)
     Fires are one-shot: the sim state is untouched, so the next round is normal again.
 """

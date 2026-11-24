@@ -21,9 +21,9 @@ short fixed credential list (this is a default-credential check, NOT a password 
 delay between attempts so small devices (ESP32) are not hammered or locked out.
 
 Usage:
-    python auth_check.py --scan 192.168.1.101 --allowlist allowlist.json --out findings.json
-    python auth_check.py --target 192.168.1.50:8080:http --target 192.168.1.50:1883:mqtt
-    python auth_check.py --from-scan port_scan_results.json --out auth_findings.json
+    python scanner\\auth_check.py --scan 192.168.1.101 --allowlist allowlist.json --out findings.json
+    python scanner\\auth_check.py --target 192.168.1.50:8080:http --target 192.168.1.50:1883:mqtt
+    python scanner\\auth_check.py --from-scan port_scan_results.json --out auth_findings.json
 
 allowlist.json maps each host to the ports it is SUPPOSED to expose, e.g.
     {"192.168.1.101": [8883], "192.168.1.102": [8883]}
@@ -43,8 +43,8 @@ import time
 from dataclasses import asdict
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
-from findings import Finding
-from risk_aggregation import score_hosts
+from scanner.findings import Finding
+from scanner.risk_aggregation import score_hosts
 
 # Keep this list short. Widening it turns the tool into a brute-forcer.
 DEFAULT_CREDENTIALS = [
@@ -507,7 +507,7 @@ def main():
         if not scanned_hosts:
             print("No hosts completed a scan; no risk scores written.")
             return
-        import risk_writer
+        import scanner.risk_writer as risk_writer
 
         scores = score_hosts(scanned_hosts, findings, node_map)
         risk_writer.write_scores(risk_writer.cfg_from_env(args), scores)

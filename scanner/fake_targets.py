@@ -3,9 +3,9 @@
 These run on 127.0.0.1 only. They let you test the scanner without real
 hardware, and give your demo something vulnerable to find.
 
-Run `python fake_targets.py` to start them on fixed ports, then in another
+Run `python scanner\\fake_targets.py` to start them on fixed ports, then in another
 terminal:
-    python auth_check.py --target 127.0.0.1:18080:http \
+    python scanner\\auth_check.py --target 127.0.0.1:18080:http \
         --target 127.0.0.1:11883:mqtt --target 127.0.0.1:12323:telnet
 """
 

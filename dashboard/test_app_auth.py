@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from werkzeug.security import generate_password_hash
 
-import app as dashboard
+import dashboard.app as dashboard
 
 
 class LoginTests(unittest.TestCase):

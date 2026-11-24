@@ -8,7 +8,7 @@ import sys
 import pymysql
 from werkzeug.security import generate_password_hash
 
-import db
+import dashboard.db as db
 
 
 USERNAME_RE = re.compile(r"^[A-Za-z0-9_.-]{1,64}$")

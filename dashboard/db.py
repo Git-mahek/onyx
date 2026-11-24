@@ -37,7 +37,7 @@ def connect(cfg=None):
 
 
 def schema_statements():
-    sql = Path(__file__).with_name("schema.sql").read_text()
+    sql = (Path(__file__).resolve().parent.parent / "schema.sql").read_text()
     body = "\n".join(line for line in sql.splitlines() if not line.lstrip().startswith("--"))
     return [statement.strip() for statement in body.split(";") if statement.strip()]
 

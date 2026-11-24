@@ -3,7 +3,7 @@
 import json
 import unittest
 
-from mqtt_subscriber import parse_message
+from pipeline.mqtt_subscriber import parse_message
 
 
 class ParseMessageIdentityTests(unittest.TestCase):

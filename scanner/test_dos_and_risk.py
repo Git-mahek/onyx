@@ -1,12 +1,12 @@
 """Tests for dos_check.py and risk_aggregation.py.
-Run with:  python test_dos_and_risk.py -v"""
+Run with:  python scanner\\test_dos_and_risk.py"""
 
 import unittest
 
-import fake_targets
-from dos_check import flood_check
-from findings import Finding
-from risk_aggregation import score_all, score_device
+import scanner.fake_targets as fake_targets
+from scanner.dos_check import flood_check
+from scanner.findings import Finding
+from scanner.risk_aggregation import score_all, score_device
 
 
 class DosCheckTests(unittest.TestCase):
@@ -61,7 +61,7 @@ class RiskAggregationTests(unittest.TestCase):
         self.assertEqual(sum("COMBO" in line for line in result.explanation), 1)
 
     def test_score_hosts_maps_nodes_and_keeps_clean_hosts(self):
-        from risk_aggregation import score_hosts
+        from scanner.risk_aggregation import score_hosts
 
         finding = Finding("10.0.0.1", 80, "http", "No authentication required", "HIGH", "")
         scores = score_hosts(

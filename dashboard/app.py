@@ -7,7 +7,7 @@ side, with hashed passwords and a real session cookie.
 
 Run:
     export MYSQL_PASSWORD=sensorpw
-    python app.py
+    python dashboard\\app.py
 """
 
 import os
@@ -17,7 +17,7 @@ from collections import defaultdict, deque
 from flask import Flask, jsonify, request, session, send_from_directory
 from werkzeug.security import check_password_hash
 
-import db
+import dashboard.db as db
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", os.urandom(32))
@@ -165,7 +165,7 @@ def api_audit():
 # ------------------------------------------------------------- static page
 @app.get("/")
 def index():
-    return send_from_directory(".", "fixed_ONYX.html")
+    return send_from_directory(os.path.dirname(os.path.abspath(__file__)), "fixed_ONYX.html")
 
 
 if __name__ == "__main__":
