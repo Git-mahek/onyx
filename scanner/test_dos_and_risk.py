@@ -61,9 +61,8 @@ class RiskAggregationTests(unittest.TestCase):
         self.assertEqual(sum("COMBO" in line for line in result.explanation), 1)
 
     def test_score_hosts_maps_nodes_and_keeps_clean_hosts(self):
-        from scanner.risk_aggregation import score_hosts
-
-        finding = Finding("10.0.0.1", 80, "http", "No authentication required", "HIGH", "")
+    from scanner.risk_aggregation import score_hosts
+         finding = Finding("10.0.0.1", 80, "http", "No authentication required", "HIGH", "")
         scores = score_hosts(
             ["10.0.0.1", "10.0.0.2"],
             [finding],
@@ -86,6 +85,16 @@ class RiskAggregationTests(unittest.TestCase):
         scores = score_all(by_device)
         self.assertEqual(set(scores.keys()), {"n1", "n2"})
         self.assertEqual(scores["n2"].severity, "LOW")
+
+    def test_score_is_capped_at_max_points(self):
+        from scanner.risk_aggregation import MAX_POINTS
+
+        findings = [Finding("n1", p, "svc", f"Default credentials accepted {p}", "CRITICAL", "")
+                    for p in range(1, 9)]  # 8 x 10 = 80 raw points
+        result = score_device("n1", findings)
+        self.assertEqual(result.score, MAX_POINTS)
+        self.assertEqual(result.severity, "CRITICAL")
+        self.assertTrue(any("capped" in line for line in result.explanation))
 
 
 if __name__ == "__main__":
