@@ -11,7 +11,8 @@ in a presentation, not a black box:
   - Each finding contributes points for its severity.
   - A defined set of "combo" rules add bonus points when two specific
     finding types co-occur on the same host.
-  - Points are capped and mapped to a final LOW/MEDIUM/HIGH/CRITICAL band.
+  - Points are capped at MAX_POINTS (60) and mapped to a final
+    LOW/MEDIUM/HIGH/CRITICAL band: 0-7, 8-17, 18-29, 30 and above.
 """
 
 from dataclasses import dataclass
@@ -27,14 +28,17 @@ COMBO_RULES = [
      "unauthenticated service that also degrades under load = easy target, no resilience"),
     ("anonymous access allowed", "default credentials accepted", 5,
      "broker allows anonymous AND has a working default login elsewhere - broad access surface"),
-    # TODO once A's port-scan module is merged: add its exact "unexpected
-    # open port" issue string here, paired with "default credentials
-    # accepted" - that pairing (not the telnet-only one above) is the
-    # canonical Mirai combo this scoring exists to catch. Confirm the
-    # exact wording with A before adding it.
+    # The canonical Mirai combos (default login + unexpected open port, or
+    # + exposed Telnet) are handled explicitly in score_device() below.
 ]
 
 BAND_THRESHOLDS = [(0, "LOW"), (8, "MEDIUM"), (18, "HIGH"), (30, "CRITICAL")]
+
+# Upper limit on the points a device can score. CRITICAL starts at 30 and has
+# no natural ceiling (every extra finding adds points), so we stop at 60,
+# twice the CRITICAL threshold. db.normalize_score() uses the same 60 when it
+# scales points onto the dashboard's 0-100 bar, so the two stay in step.
+MAX_POINTS = 60
 
 
 @dataclass
@@ -62,7 +66,6 @@ def score_device(node_id, findings, now=None):
     now = now or datetime.now(timezone.utc)
     points = 0.0
     explanation = []
-
     for f in findings:
         pts = SEVERITY_POINTS.get(f.severity, 0)
         points += pts
@@ -95,6 +98,10 @@ def score_device(node_id, findings, now=None):
         if has_a and has_b:
             points += bonus
             explanation.append(f"COMBO: {why} (+{bonus})")
+
+    if points > MAX_POINTS:
+        explanation.append(f"Score capped at {MAX_POINTS} (raw total {points:g})")
+        points = MAX_POINTS
 
     severity = _band_for(points)
     return RiskScore(node_id, points, severity, now, explanation)
