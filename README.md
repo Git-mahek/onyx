@@ -19,7 +19,7 @@ The simulated IoT environment consists of three sensor nodes, each built on a mi
 |---|---|---|
 | Node 1 | Temperature & Humidity Sensor (e.g., DHT11) | Environmental monitoring |
 | https://app.cirkitdesigner.com/project/4bfcc693-beca-4d5f-8c0d-b4e84f258dd1 |
-| Node 2 | PIR Motion Sensor (e.g., HC-SR501) | Motion/presence detection |
+| Node 2 | PIR Motion Sensor (e.g., HC-SR505) | Motion/presence detection |
 | https://app.cirkitdesigner.com/project/13862b71-1d47-4cc8-a5ba-8fc3c3ae85e4 |
 | Node 3 | Water Level Sensor | Liquid level monitoring |
 | https://app.cirkitdesigner.com/project/32d99c7d-f008-4fb3-ab8b-2d0210c22979 |
